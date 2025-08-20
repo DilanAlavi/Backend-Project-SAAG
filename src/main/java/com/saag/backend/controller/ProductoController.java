@@ -46,4 +46,13 @@ public class ProductoController {
         productoService.deleteProducto(id);
         return ResponseEntity.noContent().build();
     }
+
+    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<ProductoResponseDTO> createProductoWithImage(
+            @RequestPart("producto") ProductoRequestDTO productoRequestDTO,
+            @RequestPart("imagen") MultipartFile imagen) {
+        
+        ProductoResponseDTO createdProducto = productoService.createProductoWithImage(productoRequestDTO, imagen);
+        return new ResponseEntity<>(createdProducto, HttpStatus.CREATED);
+    }
 }
